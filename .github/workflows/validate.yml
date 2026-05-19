@@ -1,0 +1,82 @@
+name: Validate plugin manifest + skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate marketplace.json + every referenced skill
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+
+          root = pathlib.Path(".")
+          manifest = root / ".claude-plugin" / "marketplace.json"
+
+          # 1. marketplace.json must parse as JSON.
+          try:
+              data = json.loads(manifest.read_text())
+          except json.JSONDecodeError as exc:
+              sys.exit(f"!! marketplace.json invalid JSON: {exc}")
+
+          # 2. Top-level required fields.
+          for key in ("name", "description", "owner", "plugins"):
+              if key not in data:
+                  sys.exit(f"!! marketplace.json missing top-level key: {key}")
+
+          errors: list[str] = []
+          plugin_names: set[str] = set()
+
+          # 3. Each plugin entry must validate.
+          for plugin in data["plugins"]:
+              name = plugin.get("name") or "<unnamed>"
+              if name in plugin_names:
+                  errors.append(f"duplicate plugin name: {name}")
+              plugin_names.add(name)
+
+              for key in ("name", "description", "source", "skills"):
+                  if key not in plugin:
+                      errors.append(f"{name}: missing required field '{key}'")
+
+              # 4. Every skill path must point at a real SKILL.md with frontmatter.
+              for skill_path in plugin.get("skills", []):
+                  p = root / skill_path / "SKILL.md"
+                  if not p.exists():
+                      errors.append(f"{name}: skill path does not resolve: {skill_path}/SKILL.md")
+                      continue
+                  text = p.read_text()
+                  if not text.lstrip().startswith("---"):
+                      errors.append(f"{name}: {skill_path}/SKILL.md missing frontmatter delimiter")
+                      continue
+                  # Pull frontmatter block and check required keys.
+                  parts = text.split("---", 2)
+                  if len(parts) < 3:
+                      errors.append(f"{name}: {skill_path}/SKILL.md frontmatter not closed")
+                      continue
+                  fm = parts[1]
+                  if "name:" not in fm:
+                      errors.append(f"{name}: {skill_path}/SKILL.md frontmatter missing 'name:'")
+                  if "description:" not in fm:
+                      errors.append(f"{name}: {skill_path}/SKILL.md frontmatter missing 'description:'")
+
+          if errors:
+              print("FAILED:")
+              for e in errors:
+                  print(f"  - {e}")
+              sys.exit(1)
+
+          total = sum(len(p.get("skills", [])) for p in data["plugins"])
+          print(f"OK — {len(data['plugins'])} plugin(s), {total} skill reference(s) resolved")
+          PY

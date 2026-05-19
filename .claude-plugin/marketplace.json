@@ -1,0 +1,139 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "lingcode-skills",
+  "description": "Native iOS / Android / macOS development skills for AI coding assistants — shipping, signing, planning, debugging, code review, and the Anthropic API with prompt caching. Modular: install only the skill packs you need, or `lingcode-skills` to get them all.",
+  "owner": {
+    "name": "LingCode",
+    "url": "https://lingcode.dev"
+  },
+  "plugins": [
+    {
+      "name": "lingcode-apple-shipping",
+      "source": "./",
+      "description": "Apple distribution skills. Hero: flutter-to-native (Flutter repo → fresh idiomatic SwiftUI + Compose + macOS SwiftUI, zero Dart out). mac-codesign-and-notarize covers archive → codesign → notarize → staple plus the macOS 26.2+ TCC /Volumes trap, errSecInternalComponent Full Disk Access trap, and Sparkle EdDSA recovery after DerivedData wipes. ios-signing-and-app-store handles the 'No account for team' trap, capability/entitlement sync, and the simulator-doesn't-need-signing baseline.",
+      "version": "0.1.0",
+      "author": { "name": "LingCode", "url": "https://lingcode.dev" },
+      "license": "MIT",
+      "homepage": "https://lingcode.dev/tutorials.html",
+      "repository": "https://github.com/Xavierhuang/lingcode-skills",
+      "keywords": ["ios", "macos", "flutter", "swiftui", "jetpack-compose", "codesign", "notarize", "app-store", "testflight", "sparkle"],
+      "skills": [
+        "./skills/flutter-to-native",
+        "./skills/mac-codesign-and-notarize",
+        "./skills/ios-signing-and-app-store"
+      ],
+      "category": "shipping",
+      "strict": false
+    },
+    {
+      "name": "lingcode-planning",
+      "source": "./",
+      "description": "Pre-code planning discipline. brainstorm forces scope clarification before code is written. writing-plans produces a reviewable IMPLEMENTATION_PLAN.md with explicit riskiest step and rollback. executing-plans walks the plan stepwise with verification at each checkpoint. grill-me plays hostile interviewer to stress-test the plan before you commit weeks to it. Use all four together — brainstorm → plan → grill → execute — or any subset.",
+      "version": "0.1.0",
+      "author": { "name": "LingCode", "url": "https://lingcode.dev" },
+      "license": "MIT",
+      "homepage": "https://lingcode.dev/tutorials.html",
+      "repository": "https://github.com/Xavierhuang/lingcode-skills",
+      "keywords": ["brainstorm", "planning", "implementation-plan", "execution", "checkpoints", "stress-test", "design"],
+      "skills": [
+        "./skills/brainstorm",
+        "./skills/writing-plans",
+        "./skills/executing-plans",
+        "./skills/grill-me"
+      ],
+      "category": "workflow",
+      "strict": false
+    },
+    {
+      "name": "lingcode-dev-workflow",
+      "source": "./",
+      "description": "Day-to-day code-shipping discipline. receiving-code-review teaches verifying each reviewer claim against the actual code before classifying AGREE/DISAGREE/UNCLEAR. finishing-a-development-branch walks the closing checklist from green-tests to merged PR. systematic-debugging enforces reproduce → isolate → hypothesize → test → minimal fix before proposing changes. test-driven-development reframes TDD as the anti-hallucination tool — the test is the spec, the AI can't fake passing.",
+      "version": "0.1.0",
+      "author": { "name": "LingCode", "url": "https://lingcode.dev" },
+      "license": "MIT",
+      "homepage": "https://lingcode.dev/tutorials.html",
+      "repository": "https://github.com/Xavierhuang/lingcode-skills",
+      "keywords": ["code-review", "tdd", "debugging", "branch", "merge", "pr", "verification"],
+      "skills": [
+        "./skills/receiving-code-review",
+        "./skills/finishing-a-development-branch",
+        "./skills/systematic-debugging",
+        "./skills/test-driven-development"
+      ],
+      "category": "development",
+      "strict": false
+    },
+    {
+      "name": "lingcode-settings",
+      "source": "./",
+      "description": "Claude Code harness customization. update-config covers ~/.claude/settings.json — permissions allow/deny patterns, env vars, project vs user scope. keybindings-help covers ~/.claude/keybindings.json — rebinding the submit key, chord shortcuts, importing Cursor / VS Code / Vim conventions. fewer-permission-prompts scans your transcripts to build a personalized allowlist of safe read-only commands, saving the 3-second tax on every ls / cat / git status.",
+      "version": "0.1.0",
+      "author": { "name": "LingCode", "url": "https://lingcode.dev" },
+      "license": "MIT",
+      "homepage": "https://lingcode.dev/tutorials.html",
+      "repository": "https://github.com/Xavierhuang/lingcode-skills",
+      "keywords": ["settings", "permissions", "keybindings", "config", "claude-code", "allowlist"],
+      "skills": [
+        "./skills/update-config",
+        "./skills/keybindings-help",
+        "./skills/fewer-permission-prompts"
+      ],
+      "category": "configuration",
+      "strict": false
+    },
+    {
+      "name": "lingcode-api-automation",
+      "source": "./",
+      "description": "Anthropic SDK and agent automation. claude-api covers prompt caching, full tool-use loops, streaming, batch API, and dated-snapshot model migrations (Sonnet/Opus/Haiku 4.5 → 4.6 → 4.7). dispatching-parallel-agents enforces the two-question test (no shared state + no sequential dependency) before fanning out. schedule-or-loop disambiguates /loop (local, session-bound) from /schedule (remote cron). verification-before-completion makes evidence a hard precondition for 'done'. simplify reviews changed code for missed reuse, over-abstraction, dead branches, and narrating comments.",
+      "version": "0.1.0",
+      "author": { "name": "LingCode", "url": "https://lingcode.dev" },
+      "license": "MIT",
+      "homepage": "https://lingcode.dev/tutorials.html",
+      "repository": "https://github.com/Xavierhuang/lingcode-skills",
+      "keywords": ["anthropic-sdk", "prompt-caching", "tool-use", "parallel-agents", "schedule", "loop", "verification", "simplify"],
+      "skills": [
+        "./skills/claude-api",
+        "./skills/dispatching-parallel-agents",
+        "./skills/schedule-or-loop",
+        "./skills/verification-before-completion",
+        "./skills/simplify"
+      ],
+      "category": "api",
+      "strict": false
+    },
+    {
+      "name": "lingcode-skills",
+      "source": "./",
+      "description": "All-in-one bundle: every skill in this marketplace. Install this if you want the full LingCode pack. Otherwise install the focused sub-plugins (lingcode-apple-shipping, lingcode-planning, lingcode-dev-workflow, lingcode-settings, lingcode-api-automation) and skip what you don't need to keep your agent's context lean.",
+      "version": "0.1.0",
+      "author": { "name": "LingCode", "url": "https://lingcode.dev" },
+      "license": "MIT",
+      "homepage": "https://lingcode.dev/tutorials.html",
+      "repository": "https://github.com/Xavierhuang/lingcode-skills",
+      "keywords": ["ios", "macos", "android", "swiftui", "jetpack-compose", "flutter", "codesign", "notarize", "anthropic-sdk", "tdd", "code-review", "debugging", "native"],
+      "skills": [
+        "./skills/flutter-to-native",
+        "./skills/mac-codesign-and-notarize",
+        "./skills/ios-signing-and-app-store",
+        "./skills/brainstorm",
+        "./skills/writing-plans",
+        "./skills/executing-plans",
+        "./skills/grill-me",
+        "./skills/receiving-code-review",
+        "./skills/finishing-a-development-branch",
+        "./skills/systematic-debugging",
+        "./skills/test-driven-development",
+        "./skills/update-config",
+        "./skills/keybindings-help",
+        "./skills/fewer-permission-prompts",
+        "./skills/claude-api",
+        "./skills/dispatching-parallel-agents",
+        "./skills/schedule-or-loop",
+        "./skills/verification-before-completion",
+        "./skills/simplify"
+      ],
+      "category": "development",
+      "strict": false
+    }
+  ]
+}
