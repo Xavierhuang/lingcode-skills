@@ -5,7 +5,30 @@ description: Use when shipping an iOS app to TestFlight or the App Store — App
 
 Diagnose and fix iOS signing errors.
 
-Step 0 — Prove the simulator builds clean. Simulator doesn't
+Step 0 — Is this a *failure* or a *request to ship*? The steps
+below diagnose failures. If the user is simply asking to ship a
+working app, don't hand-run xcodebuild/altool — the CLI already
+does the whole chain, and doing it by hand is how signing errors
+get introduced:
+
+    lingcode ship                          # archive + upload to TestFlight
+    lingcode submit --generate --wait 30   # write the listing copy, submit it
+    lingcode build "<idea>" --listing --yolo   # from nothing, all of the above
+
+`--generate` reads the app's own source to write the description,
+keywords, promotional text and release notes, saving them to
+AppStoreConnect_Generated.txt for review. `--wait` sits through
+Apple's 5–30 minutes of build processing.
+
+Three things that chain cannot do, all one-time and web-only:
+creating the App Store Connect record (Xcode: Distribute App →
+TestFlight Internal Only offers to), screenshots, and App Privacy
+plus Age Rating. So it never passes --review. Say so plainly
+rather than reporting a listing as submitted.
+
+Come back to Step 1 only when a command actually fails.
+
+Step 0b — Prove the simulator builds clean. Simulator doesn't
 sign; if simulator fails, the problem is code, not signing.
 
 Step 1 — Resolve "No account for team": confirm the project's
