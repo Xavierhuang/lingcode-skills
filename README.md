@@ -1,6 +1,6 @@
 # LingCode Skills
 
-20 production-tested skills for native iOS, Android, and macOS development. Compatible with Claude Code, Cursor, Windsurf, Codex, Gemini CLI, and [LingCode](https://lingcode.dev).
+25 production-tested skills for native iOS, Android, and macOS development — plus search and AI-answer-engine content, with an evidence gate in front of it. Compatible with Claude Code, Cursor, Windsurf, Codex, Gemini CLI, and [LingCode](https://lingcode.dev).
 
 ## Featured: Flutter → Native migration
 
@@ -18,11 +18,15 @@
 
 **Quality & API (5)** — `verification-before-completion`, `claude-api` (Anthropic SDK with prompt caching), `dispatching-parallel-agents`, `schedule` (recurring tasks via `/loop` and `/schedule`), `simplify` (changed-code review pass).
 
+**Search & AI answer engines (5)** — `evidence-gated-content` (classifies every number in a draft as SOURCED / MEASURABLE / UNSOURCED and refuses to ship the third kind), `geo-content-optimizer` (scores a page on eight citation factors for AI Overviews, Perplexity, ChatGPT, Claude, Gemini), `schema-markup-generator` (JSON-LD only for content a visitor can actually see), `seo-content-writer`, `meta-tags-optimizer`. The last two encode invariants from a real 445-page audit: under 150 words reads to Google as a soft 404, titles unique site-wide, canonicals self-referential, no orphan pages, hreflang reciprocal.
+
+`evidence-gated-content` is the one to install if you only take one. It exists because this project once published a "Measured Results" table that nothing in the repo produced — a GEO skill that tells a model to raise "factual density" without a claim gate in front of it is a fabrication machine with good intentions.
+
 ## Install
 
 ### Claude Code (plugin marketplace) — modular
 
-This marketplace ships six plugins. Pick the focused ones you need (keeps your agent's context lean) or grab them all:
+This marketplace ships seven plugins. Pick the focused ones you need (keeps your agent's context lean) or grab them all:
 
 ```bash
 /plugin marketplace add Xavierhuang/lingcode-skills
@@ -34,8 +38,10 @@ This marketplace ships six plugins. Pick the focused ones you need (keeps your a
 /plugin install lingcode-settings             # 3 skills: settings.json, keybindings, permission allowlist
 /plugin install lingcode-api-automation       # 5 skills: claude-api, parallel-agents, schedule, verification, simplify
 
+/plugin install lingcode-seo-geo              # 5 skills: evidence gate, GEO, JSON-LD, SEO writing, meta tags
+
 # Or all-in-one:
-/plugin install lingcode-skills               # all 20 skills above in one shot
+/plugin install lingcode-skills               # all 25 skills above in one shot
 ```
 
 ### Any tool with `~/.claude/skills/` (manual)
@@ -54,6 +60,10 @@ cp -r ~/lingcode-skills/skills/* ~/.cursor/skills/
 ### LingCode IDE
 
 Open the Skill Gallery sheet → "From GitHub" tab → paste `https://github.com/Xavierhuang/lingcode-skills` → Fetch → Install all.
+
+## Prior art
+
+The four-skill split for search work — GEO optimizer, schema generator, content writer, meta-tag optimizer — was popularised by [`seo-geo-claude-skills`](https://github.com/aaron-he-zhu/seo-geo-claude-skills) (Apache-2.0). The taxonomy is theirs; the prose here is written fresh in this collection's house style, and the evidence gate is ours.
 
 ## License
 
