@@ -1,6 +1,6 @@
 # LingCode Skills
 
-19 production-tested skills for native iOS, Android, and macOS development. Compatible with Claude Code, Cursor, Windsurf, Codex, Gemini CLI, and [LingCode](https://lingcode.dev).
+20 production-tested skills for native iOS, Android, and macOS development. Compatible with Claude Code, Cursor, Windsurf, Codex, Gemini CLI, and [LingCode](https://lingcode.dev).
 
 ## Featured: Flutter → Native migration
 
@@ -10,7 +10,7 @@
 
 **Apple shipping (3)** — `flutter-to-native`, `mac-codesign-and-notarize`, `ios-signing-and-app-store`. Covers the macOS 26.2+ TCC `/Volumes` trap, `errSecInternalComponent` Full Disk Access trap, Sparkle EdDSA recovery after DerivedData wipes, "No account for team" signing failures, capability/entitlement sync.
 
-**Planning & execution (4)** — `brainstorm`, `writing-plans`, `executing-plans`, `grill-me` (the hostile-interviewer stress test for plans).
+**Planning & execution (5)** — `positioning` (who the product is for, and what you're deliberately *not* doing — written to `PRODUCT.md` beside what your git history says you actually built), `brainstorm`, `writing-plans`, `executing-plans`, `grill-me` (the hostile-interviewer stress test for plans).
 
 **Dev workflow (4)** — `receiving-code-review`, `finishing-a-development-branch`, `systematic-debugging`, `test-driven-development`.
 
@@ -29,13 +29,13 @@ This marketplace ships six plugins. Pick the focused ones you need (keeps your a
 
 # Focused packs (recommended):
 /plugin install lingcode-apple-shipping       # 3 skills: flutter-to-native, mac codesign+notarize, iOS signing traps
-/plugin install lingcode-planning             # 4 skills: brainstorm, writing-plans, executing-plans, grill-me
+/plugin install lingcode-planning             # 5 skills: positioning, brainstorm, writing-plans, executing-plans, grill-me
 /plugin install lingcode-dev-workflow         # 4 skills: receiving-review, finishing-branch, systematic-debugging, TDD
 /plugin install lingcode-settings             # 3 skills: settings.json, keybindings, permission allowlist
 /plugin install lingcode-api-automation       # 5 skills: claude-api, parallel-agents, schedule, verification, simplify
 
 # Or all-in-one:
-/plugin install lingcode-skills               # all 19 skills above in one shot
+/plugin install lingcode-skills               # all 20 skills above in one shot
 ```
 
 ### Any tool with `~/.claude/skills/` (manual)
