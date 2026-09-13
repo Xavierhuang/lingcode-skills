@@ -50,6 +50,17 @@ questionnaire. Screenshots
 human eye before upload. Say so plainly rather than reporting a
 listing as submitted.
 
+A first release also needs price, availability, copyright, content
+rights and an App Review contact. `submit` sets all of them — don't
+send the user to the browser for these:
+`--free` or `--price 4.99`, `--availability all` (or USA,GBR,…),
+`--copyright`, `--content-rights none|third-party`,
+`--review-email` / `--review-phone` / `--review-first-name` /
+`--review-last-name`, `--release`, and `--demo-account <user>` with the
+password in ASC_DEMO_ACCOUNT_PASSWORD (never a flag). Copyright, content
+rights, the 4+ rating and the demo account are declarations: ask the
+user for them, never invent values. Run with `--dry-run` first.
+
 Come back to Step 1 only when a command actually fails.
 
 Step 0b — Prove the simulator builds clean. Simulator doesn't
