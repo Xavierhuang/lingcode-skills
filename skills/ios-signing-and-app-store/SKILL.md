@@ -39,12 +39,16 @@ Its scope is also wider than the manifest's — third-party SDKs and
 your backend are invisible to it — so present the output as a draft
 to check, not an answer.
 
-Three things that chain cannot do, all web-only: creating the App
+Two things that chain cannot do, both web-only: creating the App
 Store Connect record (Xcode: Distribute App → TestFlight Internal
-Only offers to), App Privacy, and the age-rating questionnaire.
-Screenshots `lingcode screenshots` can capture from a simulator,
-but they need a human eye before upload. Say so plainly rather than
-reporting a listing as submitted.
+Only offers to) and App Privacy. The age rating is NOT web-only —
+`lingcode submit --age-rating-4-plus` declares a 4+ rating through
+the API, but only assert it if the app truly has none of Apple's
+content descriptors; ask the user. Higher ratings need the web
+questionnaire. Screenshots
+`lingcode screenshots` can capture from a simulator, but they need a
+human eye before upload. Say so plainly rather than reporting a
+listing as submitted.
 
 Come back to Step 1 only when a command actually fails.
 
