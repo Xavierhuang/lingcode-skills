@@ -8,7 +8,7 @@
 
 ## Skills included
 
-**Apple shipping (3)** — `flutter-to-native`, `mac-codesign-and-notarize`, `ios-signing-and-app-store`. Covers the macOS 26.2+ TCC `/Volumes` trap, `errSecInternalComponent` Full Disk Access trap, Sparkle EdDSA recovery after DerivedData wipes, "No account for team" signing failures, capability/entitlement sync.
+**Apple shipping (4)** — `flutter-to-native`, `mac-codesign-and-notarize`, `ios-signing-and-app-store`, `submission-audit`. `submission-audit` covers the App Review guidelines a static checker cannot decide — 4.2 minimum functionality, 2.3 listing-vs-app mismatch, purpose strings that restate the permission instead of explaining it — and defers everything mechanical to `lingcode audit`. Covers the macOS 26.2+ TCC `/Volumes` trap, `errSecInternalComponent` Full Disk Access trap, Sparkle EdDSA recovery after DerivedData wipes, "No account for team" signing failures, capability/entitlement sync.
 
 **Planning & execution (5)** — `positioning` (who the product is for, and what you're deliberately *not* doing — written to `PRODUCT.md` beside what your git history says you actually built), `brainstorm`, `writing-plans`, `executing-plans`, `grill-me` (the hostile-interviewer stress test for plans).
 

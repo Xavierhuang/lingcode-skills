@@ -11,20 +11,40 @@ working app, don't hand-run xcodebuild/altool — the CLI already
 does the whole chain, and doing it by hand is how signing errors
 get introduced:
 
+    lingcode audit                         # check it won't be rejected — do this FIRST
     lingcode ship                          # archive + upload to TestFlight
+    lingcode privacy                       # draft the App Privacy form
     lingcode submit --generate --wait 30   # write the listing copy, submit it
     lingcode build "<idea>" --listing --yolo   # from nothing, all of the above
+
+Run `lingcode audit` before shipping, every time. It checks the
+project against the guidelines App Review actually rejects for —
+missing purpose strings, no privacy manifest, no account deletion,
+unimplemented background modes — and exits non-zero on blockers.
+It is offline and sub-second, so there is no reason to skip it.
+Fixing a finding costs minutes; learning it from Apple costs days.
 
 `--generate` reads the app's own source to write the description,
 keywords, promotional text and release notes, saving them to
 AppStoreConnect_Generated.txt for review. `--wait` sits through
 Apple's 5–30 minutes of build processing.
 
-Three things that chain cannot do, all one-time and web-only:
-creating the App Store Connect record (Xcode: Distribute App →
-TestFlight Internal Only offers to), screenshots, and App Privacy
-plus Age Rating. So it never passes --review. Say so plainly
-rather than reporting a listing as submitted.
+`lingcode privacy` works out the App Privacy answers from
+PrivacyInfo.xcprivacy. It CANNOT submit them: Apple's public API
+has no App Privacy endpoint (`POST /v1/appDataUsages` returns 404),
+so the form is web-only. Print the answers and tell the user to
+paste them. Never claim App Privacy was filled in.
+
+Its scope is also wider than the manifest's — third-party SDKs and
+your backend are invisible to it — so present the output as a draft
+to check, not an answer.
+
+Three things that chain cannot do, all web-only: creating the App
+Store Connect record (Xcode: Distribute App → TestFlight Internal
+Only offers to), App Privacy, and the age-rating questionnaire.
+Screenshots `lingcode screenshots` can capture from a simulator,
+but they need a human eye before upload. Say so plainly rather than
+reporting a listing as submitted.
 
 Come back to Step 1 only when a command actually fails.
 
