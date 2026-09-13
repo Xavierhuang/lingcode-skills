@@ -24,10 +24,19 @@ unimplemented background modes — and exits non-zero on blockers.
 It is offline and sub-second, so there is no reason to skip it.
 Fixing a finding costs minutes; learning it from Apple costs days.
 
-`--generate` reads the app's own source to write the description,
-keywords, promotional text and release notes, saving them to
-AppStoreConnect_Generated.txt for review. `--wait` sits through
-Apple's 5–30 minutes of build processing.
+`--generate` reads the app's own source to write the subtitle,
+description, keywords, promotional text and release notes, saving them
+to AppStoreConnect_Generated.txt for review. `--wait` sits through
+Apple's 5–30 minutes of build processing. It never writes the app
+name or picks a category — ask the user for those and pass `--name` /
+`--category`, or put NAME:, SUBTITLE:, PRIVACY POLICY URL:, CATEGORY:,
+SECONDARY CATEGORY: and COPYRIGHT: sections in the `--from` file.
+
+Text is written for `--locale` (default en-US). To add a language, run
+again with e.g. `--locale zh-Hans --name "<that language's name>"` plus
+the translated fields — a new language needs its own name. Every
+character limit (name/subtitle 30, keywords 100, promo 170,
+description 4000) is checked before anything is sent.
 
 `lingcode privacy` works out the App Privacy answers from
 PrivacyInfo.xcprivacy. It CANNOT submit them: Apple's public API
