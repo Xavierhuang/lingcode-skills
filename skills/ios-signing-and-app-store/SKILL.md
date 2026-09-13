@@ -32,11 +32,21 @@ name or picks a category — ask the user for those and pass `--name` /
 `--category`, or put NAME:, SUBTITLE:, PRIVACY POLICY URL:, CATEGORY:,
 SECONDARY CATEGORY: and COPYRIGHT: sections in the `--from` file.
 
-Text is written for `--locale` (default en-US). To add a language, run
-again with e.g. `--locale zh-Hans --name "<that language's name>"` plus
-the translated fields — a new language needs its own name. Every
+Text is written for `--locale` (default en-US). Other languages go in
+the same run: `--from-locale zh-Hans=listing.zh-Hans.txt` (repeat per
+language, same file format as `--from`; give each a NAME: so the App
+Store shows the right name). Screenshot and `--previews` directories
+take one subfolder per locale (shots/en-US, shots/zh-Hans). Every
 character limit (name/subtitle 30, keywords 100, promo 170,
 description 4000) is checked before anything is sent.
+
+App preview videos: `--previews <dir>`. They're checked offline before
+upload: an exact device size (iPhone 886×1920, iPad 1200×1600, Mac
+1920×1080), 15–30 seconds, 500 MB or less, and up to 3 per size.
+`--preview-wait 10` waits for Apple to process them and reports any
+rejection. `--review` is always sent last, after text, screenshots
+and previews, because Apple locks a version's metadata once it's in
+review.
 
 `lingcode privacy` works out the App Privacy answers from
 PrivacyInfo.xcprivacy. It CANNOT submit them: Apple's public API
