@@ -69,6 +69,17 @@ questionnaire. Screenshots
 human eye before upload. Say so plainly rather than reporting a
 listing as submitted.
 
+Screenshots must show the build being submitted — on EVERY version,
+not just the first. App Review rejects ones that show an older design
+under Guideline 2.3.3 ("the screenshots do not show the current version
+of the app in use"), and each rejection costs about two days. App Store
+Connect copies the previous version's screenshots onto each new version,
+so an update inherits old ones silently. After any visible UI change,
+re-shoot them. `lingcode submit --review` (and the Mac app's Magic
+Submit, and the `submit_to_app_store` tool) shows the screenshots App
+Review will see and asks before sending — show them to the user and
+let the user answer; never confirm on their behalf.
+
 A first release also needs price, availability, copyright, content
 rights and an App Review contact. `submit` sets all of them — don't
 send the user to the browser for these:
